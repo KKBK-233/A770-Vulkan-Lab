@@ -976,4 +976,6 @@ Stock Windows x64 Vulkan b13269 (467be7e23), matching the B580 entry. Intel Core
 
 The d=0 profile contains two prompt blocks and a decode warmup. In the final 32 decode blocks, `MUL_MAT_VEC q4_K m=11008 n=1 k=2048` accounts for 27.3% of summed GPU time (72 calls/token), and `FLASH_ATTN_EXT` for 17.9%. In a separate d=4096 profile the latter reaches 30.0% during decode. For the measured 512-token prompt block its share rises from 10.6% to 71.5% (22.37 to 471.25 ms). The throughput JSON was collected with profiling disabled.
 
+Extra control, outside the leaderboard: I also compared FA on/off/off/on on the same stock b13269 binary (five repetitions per process, ten samples per setting). At d=4096, pp2048 averaged 717.39 tokens/s on and 1402.45 off. The two opposite-order pairs showed +95.4% and +95.6% respectively. This is a single-system observation. The two paths do not produce identical distributions.
+
 AI assistance: Codex ran the tests on physical hardware and prepared these files. The result was imported and validated locally against vk-evolve 452c2375.

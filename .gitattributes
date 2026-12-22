@@ -1,4 +1,1 @@
-*.log -text
-*.json -text
-*.patch -text
-*.csv -text
+* -text

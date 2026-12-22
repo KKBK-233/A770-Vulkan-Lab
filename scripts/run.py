@@ -12,6 +12,7 @@ def verify():
 def run(exe,name,params,trace=False,env_add=None):
     # 单进程执行，日志环境变量仅传给单独的剖析进程
     out=ROOT/('profiles' if trace else 'benchmarks')
+    out.mkdir(exist_ok=True)
     log=out/(name+'.log')
     raw=out/(name+'.json')
     record=out/(name+'.run.json')

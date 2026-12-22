@@ -2,6 +2,7 @@
 from analyze import check, ROOT
 from statistics import mean,stdev
 import csv
+(ROOT/'reports').mkdir(exist_ok=True)
 rows=[check(ROOT/'benchmarks'/f'paired-{i}-fa{fa}.json') for i,fa in enumerate((1,0,0,1),1)]
 with (ROOT/'reports/paired.csv').open('w',encoding='utf8',newline='') as f:
     writer=csv.writer(f)

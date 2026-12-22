@@ -1,0 +1,11 @@
+[Vulkan Loader] INFO | LAYER:   Inserted device layer "VK_LAYER_KHRONOS_validation"
+A770_LAB_STAGE16 rows=512 kv=2048 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=2560 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=3072 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=3584 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=4096 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=4608 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=5120 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=5632 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=6144 f32acc=1
+A770_LAB_STAGE16 rows=512 kv=4608 f32acc=1

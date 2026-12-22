@@ -4,6 +4,8 @@
 
 **另有一组实用结果**　[交替开关复测](EXPERIMENTS.md)中，4K 上下文下关闭 Flash Attention，输入 2048 的速度提高 95.5%，生成速度提高 17.8%。合成样本的首选 token 一致率为 99.045%。
 
+**实验算子**　[保留 Flash Attention 的分块实验](LAB.md)在同一台机器上将 4K 历史、2048 输入从 696.93 提至 1058.21 token/s。后端定向用例两组各 14/14 通过。仅供研究。
+
 ## 手机投稿
 
 1. 打开[英文稿](SUBMISSION.md)，复制标题。打开[项目的投稿表单](https://github.com/AccursedGalaxy/vk-evolve/issues/new?template=benchmark-submission.yml)，系统选 Windows，驱动填 `Intel Arc 32.0.101.9034`。
@@ -41,6 +43,8 @@
 ![4K 上下文逐块耗时](reports/context.svg)
 
 ## 复现
+
+[离线验证、下载和复测步骤](REPRODUCE.md)
 
 从 [b13269 官方发布](https://github.com/ggml-org/llama.cpp/releases/tag/b13269) 解压 Windows Vulkan x64 到 `runtimes/b13269/`。将[指定模型](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf) 放入 `models/`。使用 Python 3.11 以上版本。
 
