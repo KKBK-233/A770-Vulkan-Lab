@@ -1,0 +1,25 @@
+{
+  "start": "2026-12-23T03:54:54.517740+08:00",
+  "exe": "runtimes/b13269/llama-bench.exe",
+  "args": [
+    "-m",
+    "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "-fa",
+    "1",
+    "-p",
+    "512",
+    "-n",
+    "32",
+    "-r",
+    "1",
+    "--delay",
+    "1",
+    "-o",
+    "json"
+  ],
+  "env": {
+    "GGML_VK_PERF_LOGGER": "1"
+  },
+  "elapsed_s": 6.203,
+  "code": 0
+}

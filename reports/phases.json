@@ -1,0 +1,1322 @@
+{
+  "official-d0": {
+    "pp512": {
+      "blocks": 1,
+      "total_ms": 210.191,
+      "median_ms": 210.191,
+      "ops": [
+        {
+          "name": "MUL_MAT q4_K m=11008 n=512 k=2048",
+          "dispatches": 70,
+          "ms": 79.2728,
+          "share": 37.71465000880152
+        },
+        {
+          "name": "MUL_MAT q6_K m=2048 n=512 k=11008",
+          "dispatches": 17,
+          "ms": 37.4996,
+          "share": 17.840725816043502
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=11008",
+          "dispatches": 18,
+          "ms": 24.6816,
+          "share": 11.742462807636864
+        },
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 36,
+          "ms": 22.369,
+          "share": 10.642225404513038
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=2048",
+          "dispatches": 72,
+          "ms": 17.656200000000002,
+          "share": 8.400074218211056
+        },
+        {
+          "name": "GLU",
+          "dispatches": 36,
+          "ms": 10.094899999999999,
+          "share": 4.802727043498532
+        },
+        {
+          "name": "MUL_MAT q4_K m=256 n=512 k=2048",
+          "dispatches": 54,
+          "ms": 7.5261700000000005,
+          "share": 3.5806338044921047
+        },
+        {
+          "name": "ADD",
+          "dispatches": 179,
+          "ms": 3.60648,
+          "share": 1.7158108577436713
+        },
+        {
+          "name": "MUL_MAT q6_K m=256 n=512 k=2048",
+          "dispatches": 18,
+          "ms": 3.14588,
+          "share": 1.4966768320242065
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,512,1,1)",
+          "dispatches": 71,
+          "ms": 1.43195,
+          "share": 0.6812613289817356
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 36,
+          "ms": 1.09254,
+          "share": 0.5197843865817281
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 1,
+          "ms": 0.9813540000000001,
+          "share": 0.46688678392509675
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 36,
+          "ms": 0.33915100000000004,
+          "share": 0.16135372113934468
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 36,
+          "ms": 0.280665,
+          "share": 0.1335285526021571
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2,
+          "ms": 0.119218,
+          "share": 0.05671888901047143
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 1,
+          "ms": 0.059635,
+          "share": 0.028371814207078325
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2,
+          "ms": 0.025155999999999998,
+          "share": 0.011968162290488174
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 2,
+          "ms": 0.008437,
+          "share": 0.004013968247926885
+        }
+      ]
+    },
+    "decode": {
+      "blocks": 32,
+      "total_ms": 364.6656,
+      "median_ms": 11.15965,
+      "ops": [
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2304,
+          "ms": 99.64309999999999,
+          "share": 27.324513197844823
+        },
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 1152,
+          "ms": 65.30260000000001,
+          "share": 17.907529528422756
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 34.905789999999996,
+          "share": 9.571999662156232
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 2272,
+          "ms": 34.03759,
+          "share": 9.333918527001178
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 32.164053,
+          "share": 8.820150022376666
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 30.677761999999994,
+          "share": 8.412573601677812
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2336,
+          "ms": 26.692239,
+          "share": 7.319648192755227
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 1728,
+          "ms": 11.111661,
+          "share": 3.0470823132206606
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 1152,
+          "ms": 6.543708,
+          "share": 1.7944407150002633
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 6.543050999999998,
+          "share": 1.794260549939451
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 1152,
+          "ms": 6.1764540000000006,
+          "share": 1.6937309140209553
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 1152,
+          "ms": 5.1210119999999995,
+          "share": 1.4043035592060233
+        },
+        {
+          "name": "GLU",
+          "dispatches": 1152,
+          "ms": 4.848756000000001,
+          "share": 1.329644474279998
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 0.45082200000000006,
+          "share": 0.12362613857737063
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 64,
+          "ms": 0.261216,
+          "share": 0.0716316537671774
+        },
+        {
+          "name": "ADD",
+          "dispatches": 32,
+          "ms": 0.18582400000000002,
+          "share": 0.050957370259218315
+        }
+      ]
+    }
+  },
+  "official-d4096": {
+    "pp512": {
+      "blocks": 1,
+      "total_ms": 658.748,
+      "median_ms": 658.748,
+      "ops": [
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 36,
+          "ms": 471.251,
+          "share": 71.53737089144863
+        },
+        {
+          "name": "MUL_MAT q4_K m=11008 n=512 k=2048",
+          "dispatches": 70,
+          "ms": 79.4155,
+          "share": 12.055520472168416
+        },
+        {
+          "name": "MUL_MAT q6_K m=2048 n=512 k=11008",
+          "dispatches": 17,
+          "ms": 37.0246,
+          "share": 5.620449701555071
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=11008",
+          "dispatches": 18,
+          "ms": 24.437900000000003,
+          "share": 3.7097494034137486
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=2048",
+          "dispatches": 72,
+          "ms": 17.7954,
+          "share": 2.7013971958928154
+        },
+        {
+          "name": "GLU",
+          "dispatches": 36,
+          "ms": 10.0833,
+          "share": 1.5306763739700158
+        },
+        {
+          "name": "MUL_MAT q4_K m=256 n=512 k=2048",
+          "dispatches": 54,
+          "ms": 7.481739999999999,
+          "share": 1.1357514557918962
+        },
+        {
+          "name": "ADD",
+          "dispatches": 179,
+          "ms": 3.56087,
+          "share": 0.5405511667587606
+        },
+        {
+          "name": "MUL_MAT q6_K m=256 n=512 k=2048",
+          "dispatches": 18,
+          "ms": 3.12353,
+          "share": 0.47416159138244063
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,512,1,1)",
+          "dispatches": 71,
+          "ms": 1.72278,
+          "share": 0.2615233746440217
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 36,
+          "ms": 1.084,
+          "share": 0.16455457929284037
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 1,
+          "ms": 0.982135,
+          "share": 0.14909115473595366
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 36,
+          "ms": 0.301548,
+          "share": 0.045775926454425665
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 36,
+          "ms": 0.280508,
+          "share": 0.0425819888637233
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2,
+          "ms": 0.109374,
+          "share": 0.016603314165659706
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 1,
+          "ms": 0.059322,
+          "share": 0.009005264532112433
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2,
+          "ms": 0.025364,
+          "share": 0.003850334270464578
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 2,
+          "ms": 0.008436,
+          "share": 0.0012806110986295215
+        }
+      ]
+    },
+    "decode": {
+      "blocks": 32,
+      "total_ms": 429.0408,
+      "median_ms": 13.33705,
+      "ops": [
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 1152,
+          "ms": 128.74648000000002,
+          "share": 30.0079805929879
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2304,
+          "ms": 100.50108000000003,
+          "share": 23.424597380948395
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 34.567569999999996,
+          "share": 8.056942370049654
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 2272,
+          "ms": 33.184309999999996,
+          "share": 7.734534804149162
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 31.533939999999998,
+          "share": 7.349869755976588
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 30.515206,
+          "share": 7.112425205248544
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2336,
+          "ms": 27.663287000000004,
+          "share": 6.447705439669142
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 1728,
+          "ms": 10.676806000000003,
+          "share": 2.488529296048302
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 1152,
+          "ms": 6.892349000000001,
+          "share": 1.6064553767380636
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 6.753089000000001,
+          "share": 1.5739969252341506
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 1152,
+          "ms": 6.635762,
+          "share": 1.5466505749569737
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 1152,
+          "ms": 5.368243000000001,
+          "share": 1.2512196975206091
+        },
+        {
+          "name": "GLU",
+          "dispatches": 1152,
+          "ms": 5.085555000000001,
+          "share": 1.1853313251327149
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 0.45316200000000006,
+          "share": 0.10562212265127235
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 64,
+          "ms": 0.2768480000000001,
+          "share": 0.0645271964810806
+        },
+        {
+          "name": "ADD",
+          "dispatches": 32,
+          "ms": 0.18722899999999998,
+          "share": 0.04363897326314886
+        }
+      ]
+    }
+  },
+  "repeat-d0": {
+    "pp512": {
+      "blocks": 1,
+      "total_ms": 212.802,
+      "median_ms": 212.802,
+      "ops": [
+        {
+          "name": "MUL_MAT q4_K m=11008 n=512 k=2048",
+          "dispatches": 70,
+          "ms": 79.7728,
+          "share": 37.48686572494619
+        },
+        {
+          "name": "MUL_MAT q6_K m=2048 n=512 k=11008",
+          "dispatches": 17,
+          "ms": 37.7155,
+          "share": 17.7232826759147
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=11008",
+          "dispatches": 18,
+          "ms": 25.078599999999998,
+          "share": 11.784945630210242
+        },
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 36,
+          "ms": 23.333099999999998,
+          "share": 10.964699579891166
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=2048",
+          "dispatches": 72,
+          "ms": 17.8277,
+          "share": 8.37759983458802
+        },
+        {
+          "name": "GLU",
+          "dispatches": 36,
+          "ms": 10.1999,
+          "share": 4.793141041907501
+        },
+        {
+          "name": "MUL_MAT q4_K m=256 n=512 k=2048",
+          "dispatches": 54,
+          "ms": 7.57576,
+          "share": 3.5600041352994802
+        },
+        {
+          "name": "ADD",
+          "dispatches": 179,
+          "ms": 3.62837,
+          "share": 1.705045065365927
+        },
+        {
+          "name": "MUL_MAT q6_K m=256 n=512 k=2048",
+          "dispatches": 18,
+          "ms": 3.18598,
+          "share": 1.4971569816073158
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,512,1,1)",
+          "dispatches": 71,
+          "ms": 1.37648,
+          "share": 0.6468360259771995
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 36,
+          "ms": 1.09973,
+          "share": 0.5167855565267244
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 1,
+          "ms": 0.9822390000000001,
+          "share": 0.4615741393407957
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 36,
+          "ms": 0.33748700000000004,
+          "share": 0.15859202451104784
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 36,
+          "ms": 0.281549,
+          "share": 0.13230561742840763
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2,
+          "ms": 0.272707,
+          "share": 0.12815058129152923
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 1,
+          "ms": 0.09848900000000001,
+          "share": 0.04628198983092264
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2,
+          "ms": 0.027082000000000002,
+          "share": 0.012726384150524902
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 2,
+          "ms": 0.008332,
+          "share": 0.003915376735181061
+        }
+      ]
+    },
+    "decode": {
+      "blocks": 32,
+      "total_ms": 357.2793,
+      "median_ms": 11.1325,
+      "ops": [
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2304,
+          "ms": 98.06719,
+          "share": 27.448326841213582
+        },
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 1152,
+          "ms": 63.811730000000004,
+          "share": 17.860460989483578
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 34.457879999999996,
+          "share": 9.644521806888894
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 2272,
+          "ms": 33.07705999999999,
+          "share": 9.258039858452474
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 31.364774,
+          "share": 8.778782873790897
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 30.291392999999996,
+          "share": 8.478350970795118
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2336,
+          "ms": 26.023680000000002,
+          "share": 7.28384767883278
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 1728,
+          "ms": 10.626540000000002,
+          "share": 2.974294900376261
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 6.481904,
+          "share": 1.8142400077474403
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 1152,
+          "ms": 6.349145999999999,
+          "share": 1.7770819636066237
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 1152,
+          "ms": 6.106509,
+          "share": 1.7091695488655516
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 1152,
+          "ms": 5.055982,
+          "share": 1.4151343220835912
+        },
+        {
+          "name": "GLU",
+          "dispatches": 1152,
+          "ms": 4.663494999999999,
+          "share": 1.3052799308552159
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 0.4526930000000001,
+          "share": 0.1267056333798236
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 64,
+          "ms": 0.26246499999999995,
+          "share": 0.07346213452612563
+        },
+        {
+          "name": "ADD",
+          "dispatches": 32,
+          "ms": 0.18676,
+          "share": 0.05227282968814595
+        }
+      ]
+    }
+  },
+  "repeat-d4096": {
+    "pp512": {
+      "blocks": 1,
+      "total_ms": 634.374,
+      "median_ms": 634.374,
+      "ops": [
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 36,
+          "ms": 446.636,
+          "share": 70.40578586133732
+        },
+        {
+          "name": "MUL_MAT q4_K m=11008 n=512 k=2048",
+          "dispatches": 70,
+          "ms": 79.3041,
+          "share": 12.501158622516057
+        },
+        {
+          "name": "MUL_MAT q6_K m=2048 n=512 k=11008",
+          "dispatches": 17,
+          "ms": 37.254599999999996,
+          "share": 5.8726555628067985
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=11008",
+          "dispatches": 18,
+          "ms": 24.791400000000003,
+          "share": 3.9080101012967114
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=2048",
+          "dispatches": 72,
+          "ms": 17.7705,
+          "share": 2.801265499531822
+        },
+        {
+          "name": "GLU",
+          "dispatches": 36,
+          "ms": 10.0966,
+          "share": 1.5915847749119605
+        },
+        {
+          "name": "MUL_MAT q4_K m=256 n=512 k=2048",
+          "dispatches": 54,
+          "ms": 7.4816400000000005,
+          "share": 1.179373681771321
+        },
+        {
+          "name": "ADD",
+          "dispatches": 179,
+          "ms": 3.6093,
+          "share": 0.5689545914555136
+        },
+        {
+          "name": "MUL_MAT q6_K m=256 n=512 k=2048",
+          "dispatches": 18,
+          "ms": 3.12317,
+          "share": 0.4923231406079064
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,512,1,1)",
+          "dispatches": 71,
+          "ms": 1.45971,
+          "share": 0.23010243168856226
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 36,
+          "ms": 1.08384,
+          "share": 0.17085189493894767
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 1,
+          "ms": 0.980572,
+          "share": 0.1545731697705139
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 36,
+          "ms": 0.300818,
+          "share": 0.04741966095710101
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 36,
+          "ms": 0.280874,
+          "share": 0.044275774227821446
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2,
+          "ms": 0.107187,
+          "share": 0.016896499541280065
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 1,
+          "ms": 0.06026,
+          "share": 0.009499128274487921
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2,
+          "ms": 0.025103,
+          "share": 0.003957129390548793
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 2,
+          "ms": 0.008487999999999999,
+          "share": 0.0013380119613981658
+        }
+      ]
+    },
+    "decode": {
+      "blocks": 32,
+      "total_ms": 428.79290000000003,
+      "median_ms": 13.32475,
+      "ops": [
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 1152,
+          "ms": 129.03537,
+          "share": 30.092702094647553
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2304,
+          "ms": 99.84979000000003,
+          "share": 23.286250775141102
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 34.64335,
+          "share": 8.079273234234988
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 2272,
+          "ms": 33.27526000000001,
+          "share": 7.7602171118038585
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 31.542325999999996,
+          "share": 7.356074692468088
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 30.459113,
+          "share": 7.1034555376266715
+        },
+        {
+          "name": "RMS_NORM_MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2336,
+          "ms": 27.641811,
+          "share": 6.4464246026461725
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 1728,
+          "ms": 10.650349,
+          "share": 2.4837978893773656
+        },
+        {
+          "name": "SET_ROWS",
+          "dispatches": 1152,
+          "ms": 6.893286999999999,
+          "share": 1.607602877752873
+        },
+        {
+          "name": "MUL_MAT_ADD MUL_MAT_VEC q6_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 6.748055000000001,
+          "share": 1.5737329139544989
+        },
+        {
+          "name": "ROPE_VIEW_SET_ROWS ROPE",
+          "dispatches": 1152,
+          "ms": 6.628301,
+          "share": 1.5458047463006035
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 1152,
+          "ms": 5.307362,
+          "share": 1.2377448413907972
+        },
+        {
+          "name": "GLU",
+          "dispatches": 1152,
+          "ms": 5.045242999999999,
+          "share": 1.1766153310840732
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 0.4542569999999999,
+          "share": 0.10593855448632658
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 64,
+          "ms": 0.429502,
+          "share": 0.10016537120833857
+        },
+        {
+          "name": "ADD",
+          "dispatches": 32,
+          "ms": 0.189418,
+          "share": 0.044174705318115105
+        }
+      ]
+    }
+  },
+  "b13633-d0": {
+    "pp512": {
+      "blocks": 1,
+      "total_ms": 209.751,
+      "median_ms": 209.751,
+      "ops": [
+        {
+          "name": "MUL_MAT q4_K m=11008 n=512 k=2048",
+          "dispatches": 70,
+          "ms": 79.6251,
+          "share": 37.961726046598116
+        },
+        {
+          "name": "MUL_MAT q6_K m=2048 n=512 k=11008",
+          "dispatches": 17,
+          "ms": 37.182,
+          "share": 17.72673312642133
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=11008",
+          "dispatches": 18,
+          "ms": 24.475099999999998,
+          "share": 11.668645203121796
+        },
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 36,
+          "ms": 22.9872,
+          "share": 10.959280289486104
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=2048",
+          "dispatches": 72,
+          "ms": 17.5199,
+          "share": 8.352713455478163
+        },
+        {
+          "name": "GLU",
+          "dispatches": 36,
+          "ms": 10.1289,
+          "share": 4.8290115422572475
+        },
+        {
+          "name": "MUL_MAT q4_K m=256 n=512 k=2048",
+          "dispatches": 54,
+          "ms": 7.51903,
+          "share": 3.5847409547511098
+        },
+        {
+          "name": "ADD",
+          "dispatches": 143,
+          "ms": 3.30092,
+          "share": 1.573732663968229
+        },
+        {
+          "name": "MUL_MAT q6_K m=256 n=512 k=2048",
+          "dispatches": 18,
+          "ms": 3.0876,
+          "share": 1.472031122616817
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 36,
+          "ms": 1.10358,
+          "share": 0.5261381352174721
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 1,
+          "ms": 0.98026,
+          "share": 0.46734461337490646
+        },
+        {
+          "name": "RMS_NORM+MUL RMS_NORM(2048,512,1,1)",
+          "dispatches": 71,
+          "ms": 0.9753869999999999,
+          "share": 0.4650213824963886
+        },
+        {
+          "name": "ADD+RESHAPE+VIEW+SET_ROWS ADD",
+          "dispatches": 36,
+          "ms": 0.341395,
+          "share": 0.16276203689136165
+        },
+        {
+          "name": "ROPE+VIEW+SET_ROWS ROPE",
+          "dispatches": 36,
+          "ms": 0.32972500000000005,
+          "share": 0.15719829702838128
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2,
+          "ms": 0.11203,
+          "share": 0.053410949173067115
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 1,
+          "ms": 0.058177,
+          "share": 0.027736220566290506
+        },
+        {
+          "name": "RMS_NORM+MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2,
+          "ms": 0.015937,
+          "share": 0.0075980567434720215
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 2,
+          "ms": 0.008228,
+          "share": 0.003922746494653183
+        }
+      ]
+    },
+    "decode": {
+      "blocks": 32,
+      "total_ms": 348.4305,
+      "median_ms": 10.686599999999999,
+      "ops": [
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2304,
+          "ms": 103.17117,
+          "share": 29.61025799980197
+        },
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 1152,
+          "ms": 60.47901000000001,
+          "share": 17.357553371475806
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 34.41214000000001,
+          "share": 9.876328277805762
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 2272,
+          "ms": 33.352019999999996,
+          "share": 9.57207247930362
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 32.567641,
+          "share": 9.346954701152741
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 30.094774,
+          "share": 8.63723870327081
+        },
+        {
+          "name": "RMS_NORM+MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2336,
+          "ms": 16.74579,
+          "share": 4.806063189072139
+        },
+        {
+          "name": "MUL_MAT+ADD+RESHAPE+VIEW+SET_ROWS MUL_MAT_VEC q6_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 7.704279,
+          "share": 2.2111379457309273
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 1152,
+          "ms": 7.569799999999999,
+          "share": 2.172542300401371
+        },
+        {
+          "name": "ROPE+VIEW+SET_ROWS ROPE",
+          "dispatches": 1152,
+          "ms": 7.136859,
+          "share": 2.0482876786044852
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 1152,
+          "ms": 4.990352000000001,
+          "share": 1.4322374189400757
+        },
+        {
+          "name": "GLU",
+          "dispatches": 1152,
+          "ms": 4.657992,
+          "share": 1.3368496730337902
+        },
+        {
+          "name": "MUL_MAT+ADD+RESHAPE+VIEW+SET_ROWS MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 4.597587,
+          "share": 1.319513360627155
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 0.498055,
+          "share": 0.14294242323791975
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 64,
+          "ms": 0.26350499999999993,
+          "share": 0.07562627267130746
+        },
+        {
+          "name": "ADD",
+          "dispatches": 32,
+          "ms": 0.18941600000000006,
+          "share": 0.05436263472916408
+        }
+      ]
+    }
+  },
+  "b13633-d4096": {
+    "pp512": {
+      "blocks": 1,
+      "total_ms": 651.454,
+      "median_ms": 651.454,
+      "ops": [
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 36,
+          "ms": 464.362,
+          "share": 71.2808578963365
+        },
+        {
+          "name": "MUL_MAT q4_K m=11008 n=512 k=2048",
+          "dispatches": 70,
+          "ms": 79.6265,
+          "share": 12.22288910652172
+        },
+        {
+          "name": "MUL_MAT q6_K m=2048 n=512 k=11008",
+          "dispatches": 17,
+          "ms": 37.1409,
+          "share": 5.701231399300641
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=11008",
+          "dispatches": 18,
+          "ms": 24.597900000000003,
+          "share": 3.7758460305716137
+        },
+        {
+          "name": "MUL_MAT q4_K m=2048 n=512 k=2048",
+          "dispatches": 72,
+          "ms": 17.6375,
+          "share": 2.707405281109641
+        },
+        {
+          "name": "GLU",
+          "dispatches": 36,
+          "ms": 10.1228,
+          "share": 1.5538779407295065
+        },
+        {
+          "name": "MUL_MAT q4_K m=256 n=512 k=2048",
+          "dispatches": 54,
+          "ms": 7.54815,
+          "share": 1.1586620083689716
+        },
+        {
+          "name": "ADD",
+          "dispatches": 143,
+          "ms": 3.4217,
+          "share": 0.5252404621047687
+        },
+        {
+          "name": "MUL_MAT q6_K m=256 n=512 k=2048",
+          "dispatches": 18,
+          "ms": 3.09707,
+          "share": 0.4754088546543578
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 36,
+          "ms": 1.14342,
+          "share": 0.17551814863367177
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 1,
+          "ms": 0.981875,
+          "share": 0.1507205420490165
+        },
+        {
+          "name": "RMS_NORM+MUL RMS_NORM(2048,512,1,1)",
+          "dispatches": 71,
+          "ms": 0.944603,
+          "share": 0.14499918643526633
+        },
+        {
+          "name": "ADD+RESHAPE+VIEW+SET_ROWS ADD",
+          "dispatches": 36,
+          "ms": 0.341342,
+          "share": 0.0523969459086904
+        },
+        {
+          "name": "ROPE+VIEW+SET_ROWS ROPE",
+          "dispatches": 36,
+          "ms": 0.296024,
+          "share": 0.04544050692758046
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2,
+          "ms": 0.104686,
+          "share": 0.01606959202031149
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 1,
+          "ms": 0.06302,
+          "share": 0.009673745191525418
+        },
+        {
+          "name": "RMS_NORM+MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2,
+          "ms": 0.015885,
+          "share": 0.0024383916592729494
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 2,
+          "ms": 0.008384,
+          "share": 0.0012869673069779296
+        }
+      ]
+    },
+    "decode": {
+      "blocks": 32,
+      "total_ms": 636.6283000000001,
+      "median_ms": 13.14075,
+      "ops": [
+        {
+          "name": "MUL_MAT_VEC q4_K m=11008 n=1 k=2048",
+          "dispatches": 2304,
+          "ms": 212.99751999999998,
+          "share": 33.45712403925493
+        },
+        {
+          "name": "FLASH_ATTN_EXT",
+          "dispatches": 1152,
+          "ms": 133.25580000000002,
+          "share": 20.93149173544437
+        },
+        {
+          "name": "ROPE+VIEW+SET_ROWS ROPE",
+          "dispatches": 1152,
+          "ms": 82.508789,
+          "share": 12.960276663792667
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q6_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 46.09752,
+          "share": 7.240884516129741
+        },
+        {
+          "name": "MUL_MAT_VEC q6_K m=151936 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 39.25566399999999,
+          "share": 6.166182684621464
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 2272,
+          "ms": 32.88136,
+          "share": 5.164922765764575
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q4_K m=2048 n=1 k=11008",
+          "dispatches": 576,
+          "ms": 29.885360999999996,
+          "share": 4.694318647160359
+        },
+        {
+          "name": "RMS_NORM+MUL RMS_NORM(2048,1,1,1)",
+          "dispatches": 2336,
+          "ms": 28.538066999999995,
+          "share": 4.482689035344485
+        },
+        {
+          "name": "MUL_MAT+ADD+RESHAPE+VIEW+SET_ROWS MUL_MAT_VEC q6_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 7.75474,
+          "share": 1.218095394125583
+        },
+        {
+          "name": "MUL_MAT+ADD MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 1152,
+          "ms": 7.424113999999999,
+          "share": 1.166161479155105
+        },
+        {
+          "name": "ROPE",
+          "dispatches": 1152,
+          "ms": 5.777232,
+          "share": 0.9074733247013994
+        },
+        {
+          "name": "MUL_MAT+ADD+RESHAPE+VIEW+SET_ROWS MUL_MAT_VEC q4_K m=256 n=1 k=2048",
+          "dispatches": 576,
+          "ms": 4.766717000000001,
+          "share": 0.7487441258894711
+        },
+        {
+          "name": "GLU",
+          "dispatches": 1152,
+          "ms": 4.528758,
+          "share": 0.71136611426165
+        },
+        {
+          "name": "MUL_MAT_VEC q4_K m=2048 n=1 k=2048",
+          "dispatches": 32,
+          "ms": 0.5060279999999999,
+          "share": 0.0794856276417495
+        },
+        {
+          "name": "GET_ROWS",
+          "dispatches": 64,
+          "ms": 0.26298400000000005,
+          "share": 0.04130887678100393
+        },
+        {
+          "name": "ADD",
+          "dispatches": 32,
+          "ms": 0.187645,
+          "share": 0.029474812853905488
+        }
+      ]
+    }
+  }
+}

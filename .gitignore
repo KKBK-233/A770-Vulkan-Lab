@@ -1,0 +1,10 @@
+/work/
+/models/
+/runtimes/
+/downloads/
+__pycache__/
+*.gguf
+*.exe
+*.dll
+*.zip
+*.bin

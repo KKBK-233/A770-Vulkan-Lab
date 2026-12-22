@@ -1,0 +1,57 @@
+{
+  "os": "windows",
+  "arch": "x86_64",
+  "vulkan": {
+    "available": true,
+    "error": null,
+    "devices": [
+      {
+        "index": 0,
+        "name": "Intel(R) Arc(TM) A770 Graphics",
+        "vendor": "Intel",
+        "vendor_id": 32902,
+        "device_id": 22176,
+        "device_type": "Discrete GPU",
+        "api_version": "1.4.356",
+        "driver_name": "Intel Corporation",
+        "driver_info": "101.9034",
+        "vram_mib": 16258,
+        "host_visible_vram_mib": 16258,
+        "uma": false,
+        "rebar": true,
+        "bar1_trap": false,
+        "subgroup_size": 32,
+        "min_subgroup_size": 8,
+        "max_subgroup_size": 32,
+        "shared_memory_bytes": 49152,
+        "fp16": true,
+        "int_dot": true,
+        "coopmat": true,
+        "warnings": [],
+        "tips": []
+      }
+    ]
+  },
+  "tools": [
+    {
+      "name": "glslc",
+      "found": false
+    },
+    {
+      "name": "g++",
+      "found": false
+    },
+    {
+      "name": "cmake",
+      "found": false
+    },
+    {
+      "name": "whisper-cli",
+      "found": false
+    },
+    {
+      "name": "llama-bench",
+      "found": false
+    }
+  ]
+}
