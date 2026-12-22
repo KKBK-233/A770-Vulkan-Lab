@@ -17,7 +17,7 @@ def run(exe,name,params,trace=False,env_add=None):
     record=out/(name+'.run.json')
     if any(p.exists() for p in [log,raw,record]):
         raise FileExistsError(name)
-    env={k:v for k,v in os.environ.items() if not k.startswith(('GGML_','LLAMA_'))}
+    env={k:v for k,v in os.environ.items() if not k.startswith(('GGML_','LLAMA_','A770_LAB_'))}
     extra=dict(env_add or {})
     if trace: extra['GGML_VK_PERF_LOGGER']='1'
     env.update(extra)
@@ -49,3 +49,4 @@ if __name__=='__main__':
     if a.subset!='bench':
         run(a.exe.resolve(),a.name+'-d0','-fa 1 -p 512 -n 32 -r 1 --delay 1',True)
         run(a.exe.resolve(),a.name+'-d4096','-fa 1 -p 512 -n 32 -d 4096 -r 1 --delay 1',True)
+

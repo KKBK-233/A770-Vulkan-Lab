@@ -2,6 +2,8 @@
 
 **可投稿，尚未向上游发布。** [查看英文投稿内容](SUBMISSION.md) · [上游表单](https://github.com/AccursedGalaxy/vk-evolve/issues/new?template=benchmark-submission.yml) · [标准原始 JSON](benchmarks/official.json) · [排行榜补丁](reports/a770-leaderboard.patch)
 
+**另有一组实用结果**　[交替开关复测](EXPERIMENTS.md)中，4K 上下文下关闭 Flash Attention，输入 2048 的速度提高 95.5%，生成速度提高 17.8%。合成样本的首选 token 一致率为 99.045%。
+
 ## 手机投稿
 
 1. 打开[英文稿](SUBMISSION.md)，复制标题。打开[项目的投稿表单](https://github.com/AccursedGalaxy/vk-evolve/issues/new?template=benchmark-submission.yml)，系统选 Windows，驱动填 `Intel Arc 32.0.101.9034`。
@@ -35,6 +37,8 @@
 [空上下文日志](profiles/official-d0.log) · [4K 日志](profiles/official-d4096.log) · [全部调度块](reports/blocks.csv) · [分阶段算子统计](reports/phases.json)
 
 空上下文日志共 35 块，取第 2 块作输入，第 4 至 35 块作生成。4K 日志共 43 块，排除预热和 8 个填充块，取第 10 块作输入，第 12 至 43 块作生成。每阶段用算子总耗时除以相应调度块总耗时。日志中的 K 长度包含填充。性能计时器会降低吞吐，标准成绩来自单独关闭计时器的测试。
+
+![4K 上下文逐块耗时](reports/context.svg)
 
 ## 复现
 

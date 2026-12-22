@@ -1,0 +1,50 @@
+0.00.554.800 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.02.374.945 I cmn          init: llama threadpool init, n_threads = 6
+0.05.949.327 I 
+0.05.949.359 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.045.318 I kl_divergence: computing over 1 chunks, n_ctx=4608, batch_size=2048, n_seq=1
+0.11.393.586 I kl_divergence: 5.35 seconds per pass - ETA 0.08 minutes
+
+chunk             PPL               ln(PPL(Q)/PPL(base))          KL Divergence              Δp RMS            Same top p
+   1       1.4071 ±    0.0257      -0.00186 ±    0.00072       0.00048 ±    0.00006     0.934 ±  0.100 %    99.045 ±  0.203 %
+
+====== Perplexity statistics ======
+Mean PPL(Q)                   :   1.407136 ±   0.025707
+Mean PPL(base)                :   1.409752 ±   0.026007
+Cor(ln(PPL(Q)), ln(PPL(base))):  99.93%
+Mean ln(PPL(Q)/PPL(base))     :  -0.001858 ±   0.000719
+Mean PPL(Q)/PPL(base)         :   0.998144 ±   0.000718
+Mean PPL(Q)-PPL(base)         :  -0.002616 ±   0.001026
+
+====== KL divergence statistics ======
+Mean    KLD:   0.000481 ±   0.000058
+Maximum KLD:   0.080312
+99.9%   KLD:   0.041613
+99.0%   KLD:   0.008947
+95.0%   KLD:   0.001986
+90.0%   KLD:   0.000948
+Median  KLD:   0.000001
+10.0%   KLD:  -0.000001
+ 5.0%   KLD:  -0.000001
+ 1.0%   KLD:  -0.000003
+ 0.1%   KLD:  -0.000005
+Minimum KLD:  -0.000009
+
+====== Token probability statistics ======
+Mean    Δp: -0.004 ± 0.019 %
+Maximum Δp: 11.599%
+99.9%   Δp:  6.853%
+99.0%   Δp:  2.587%
+95.0%   Δp:  0.669%
+90.0%   Δp:  0.201%
+75.0%   Δp:  0.001%
+Median  Δp:  0.000%
+25.0%   Δp: -0.001%
+10.0%   Δp: -0.131%
+ 5.0%   Δp: -0.718%
+ 1.0%   Δp: -2.537%
+ 0.1%   Δp: -9.730%
+Minimum Δp: -16.423%
+RMS Δp    :  0.934 ± 0.100 %
+Same top p: 99.045 ± 0.203 %
+

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 595" role="img" aria-labelledby="chart-title">
+<title id="chart-title">GPU time per 512-token block as the context grows</title>
+<rect width="720" height="595" rx="18" fill="#101e30"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#eef6ff">
+<text x="28" y="37" fill="#eef6ff" font-weight="700" font-size="27">A770   /   512-token prompt blocks</text>
+<text x="28" y="69" fill="#afc4dc" font-weight="400" font-size="18">GPU milliseconds   ·   b13269   ·   Qwen2.5-3B Q4_K_M</text>
+<rect x="29" y="88" width="16.00" height="16" fill="#91a9c3"/>
+<text x="55" y="102" fill="#eef6ff" font-weight="400" font-size="18">Other ops</text>
+<rect x="175" y="88" width="16.00" height="16" fill="#32d7bb"/>
+<text x="201" y="102" fill="#eef6ff" font-weight="400" font-size="18">Flash Attention</text>
+<text x="28" y="145" fill="#afc4dc" font-weight="400" font-size="17">Prior tokens</text>
+<text x="604" y="145" fill="#afc4dc" font-weight="400" font-size="17">Total ms</text>
+<text x="32" y="178" fill="#eef6ff" font-weight="400" font-size="19">0</text>
+<rect x="140" y="159" width="126.96" height="25" fill="#91a9c3"/>
+<rect x="266.95886" y="159" width="15.20" height="25" fill="#32d7bb"/>
+<text x="610" y="178" fill="#eef6ff" font-weight="400" font-size="19">210.6</text>
+<text x="32" y="219" fill="#eef6ff" font-weight="400" font-size="19">512</text>
+<rect x="140" y="200" width="126.01" height="25" fill="#91a9c3"/>
+<rect x="266.0077175" y="200" width="49.92" height="25" fill="#32d7bb"/>
+<text x="610" y="219" fill="#eef6ff" font-weight="400" font-size="19">260.6</text>
+<text x="32" y="260" fill="#eef6ff" font-weight="400" font-size="19">1024</text>
+<rect x="140" y="241" width="126.10" height="25" fill="#91a9c3"/>
+<rect x="266.10485" y="241" width="86.04" height="25" fill="#32d7bb"/>
+<text x="610" y="260" fill="#eef6ff" font-weight="400" font-size="19">314.3</text>
+<text x="276.10485" y="260" fill="#072a29" font-weight="700" font-size="17">127.5</text>
+<text x="32" y="301" fill="#eef6ff" font-weight="400" font-size="19">1536</text>
+<rect x="140" y="282" width="126.71" height="25" fill="#91a9c3"/>
+<rect x="266.711675" y="282" width="117.39" height="25" fill="#32d7bb"/>
+<text x="610" y="301" fill="#eef6ff" font-weight="400" font-size="19">361.6</text>
+<text x="276.711675" y="301" fill="#072a29" font-weight="700" font-size="17">173.9</text>
+<text x="32" y="342" fill="#eef6ff" font-weight="400" font-size="19">2048</text>
+<rect x="140" y="323" width="128.73" height="25" fill="#91a9c3"/>
+<rect x="268.72925" y="323" width="170.05" height="25" fill="#32d7bb"/>
+<text x="610" y="342" fill="#eef6ff" font-weight="400" font-size="19">442.6</text>
+<text x="278.72925" y="342" fill="#072a29" font-weight="700" font-size="17">251.9</text>
+<text x="32" y="383" fill="#eef6ff" font-weight="400" font-size="19">2560</text>
+<rect x="140" y="364" width="126.31" height="25" fill="#91a9c3"/>
+<rect x="266.305325" y="364" width="196.62" height="25" fill="#32d7bb"/>
+<text x="610" y="383" fill="#eef6ff" font-weight="400" font-size="19">478.4</text>
+<text x="276.305325" y="383" fill="#072a29" font-weight="700" font-size="17">291.3</text>
+<text x="32" y="424" fill="#eef6ff" font-weight="400" font-size="19">3072</text>
+<rect x="140" y="405" width="125.84" height="25" fill="#91a9c3"/>
+<rect x="265.83687499999996" y="405" width="232.53" height="25" fill="#32d7bb"/>
+<text x="610" y="424" fill="#eef6ff" font-weight="400" font-size="19">530.9</text>
+<text x="275.83687499999996" y="424" fill="#072a29" font-weight="700" font-size="17">344.5</text>
+<text x="32" y="465" fill="#eef6ff" font-weight="400" font-size="19">3584</text>
+<rect x="140" y="446" width="127.71" height="25" fill="#91a9c3"/>
+<rect x="267.70797500000003" y="446" width="250.50" height="25" fill="#32d7bb"/>
+<text x="610" y="465" fill="#eef6ff" font-weight="400" font-size="19">560.3</text>
+<text x="277.70797500000003" y="465" fill="#072a29" font-weight="700" font-size="17">371.1</text>
+<text x="32" y="506" fill="#eef6ff" font-weight="400" font-size="19">4096</text>
+<rect x="140" y="487" width="126.56" height="25" fill="#91a9c3"/>
+<rect x="266.56047500000005" y="487" width="318.09" height="25" fill="#32d7bb"/>
+<text x="610" y="506" fill="#eef6ff" font-weight="400" font-size="19">658.7</text>
+<text x="276.56047500000005" y="506" fill="#072a29" font-weight="700" font-size="17">471.3</text>
+<text x="28" y="551" fill="#bccfe0" font-weight="400" font-size="17">Blocks 1–8 fill the context. Block 9 is the measured prompt.</text>
+<text x="28" y="576" fill="#bccfe0" font-weight="400" font-size="17">One d=4096 trace. Warmup excluded. GPU timings only.</text>
+</g>
+</svg>
