@@ -1,4 +1,12 @@
-# Intel Arc A770 16 GB · Windows Vulkan 实测
+# Intel Arc A770 16 GB · Windows Vulkan 实测与算子验证台
+
+> **English Summary** — Reproducible bare-metal `ggml-vulkan` (`llama.cpp`) profiling, counterbalanced A/B throughput harness, and scalar Flash Attention tiling study on **Intel Arc A770 16 GB** (Xe-HPG / Alchemist, Windows 10, driver `32.0.101.9034`, Vulkan `1.4.356`, ReBAR enabled):
+> - **Stock Leaderboard Baseline (`b13269` / `467be7e23`, `Qwen2.5-3B-Instruct-Q4_K_M`, `-fa 1`):** `pp512` **2376.15 ± 21.81** (`d=0`) → **807.40 ± 9.54 tok/s** (`d=4096`); `pp2048` **1783.33 ± 6.30** → **708.97 ± 3.64 tok/s**; `tg128` **96.62 ± 0.50** → **78.48 ± 0.36 tok/s** ([`SUBMISSION.md`](SUBMISSION.md), [`reports/intel-arc-a770-windows-llama.json`](reports/intel-arc-a770-windows-llama.json), [`reports/a770-leaderboard.patch`](reports/a770-leaderboard.patch)).
+> - **Root-Cause Per-Op Attribution (`GGML_VK_PERF_LOGGER=1`, isolated from throughput runs):** Stock `llama.cpp` disables cooperative matrices on Windows Xe1 discrete GPUs (`matrix cores: none`), routing A770 through scalar `FLASH_ATTN_EXT`. At `d=4096`, `FLASH_ATTN_EXT` consumes **71.5%** (`471.25 / 658.75 ms`) of the `pp512` block (up from `10.6%` at `d=0`) and **30.0%** of decode time ([`EXPERIMENTS.md`](EXPERIMENTS.md)).
+> - **Scalar Flash Attention Tiling Study (`b13633`, counterbalanced ABBA runs):** Narrowing `block_cols` from `32` to `16` with shared-memory K/V staging (`128-8-32-8-0-0-0-8` → `128-8-16-8-0-0-1-8` for `HSK=HSV=128`, `FP16` KV, `KV >= 2048`) improves `d=4096` prefill by **+45.93%** (`pp512`) and **+51.84%** (`pp2048`: `696.93` → `1058.21 tok/s`), passing **14/14** backend reference tests and **74** standalone `Khronos` validation-layer + CPU numeric parity runs (`max_abs_err <= 4.67e-4`) ([`LAB.md`](LAB.md), [`REPRODUCE.md`](REPRODUCE.md)).
+> - **Offline Integrity Check:** Run `python scripts/verify.py` (Python 3.11+ stdlib only) to verify all 115 file SHA-256 digests, recompute nanosecond sample statistics, and cross-check per-block GPU dispatch logs.
+
+---
 
 **可投稿，尚未向上游发布。** [查看英文投稿内容](SUBMISSION.md) · [上游表单](https://github.com/AccursedGalaxy/vk-evolve/issues/new?template=benchmark-submission.yml) · [标准原始 JSON](benchmarks/official.json) · [排行榜补丁](reports/a770-leaderboard.patch)
 
@@ -9,7 +17,7 @@
 ## 手机投稿
 
 1. 打开[英文稿](SUBMISSION.md)，复制标题。打开[项目的投稿表单](https://github.com/AccursedGalaxy/vk-evolve/issues/new?template=benchmark-submission.yml)，系统选 Windows，驱动填 `Intel Arc 32.0.101.9034`。
-2. 复制英文稿第一个代码块到 JSON 栏。第二个代码块是可选的 GPU 日志。把 Notes 填入备注即可。私有仓库链接仅自己可见。
+2. 复制英文稿第一个代码块到 JSON 栏。第二个代码块是可选的 GPU 日志。把 Notes 填入备注即可。
 3. 用表单提交一次即可。若选择代码贡献路线，[补丁](reports/a770-leaderboard.patch)已在 [vk-evolve 452c2375](https://github.com/AccursedGalaxy/vk-evolve/tree/452c2375315110e3be5a0e06f5fe71c7da1a561e) 上独立应用并通过 `leaderboard validate --check-readme`，包括原有四项及新增一项。无需同时发两次。
 
 ## 排行榜标准成绩
