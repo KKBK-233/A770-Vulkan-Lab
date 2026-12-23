@@ -1,24 +1,24 @@
-# Intel Arc A770 16 GB · Windows Vulkan 实测与算子验证台
+# Intel Arc A770 16 GB · Windows Vulkan 实测与算子验证
 
-> **English Summary** — Reproducible bare-metal `ggml-vulkan` (`llama.cpp`) profiling, counterbalanced A/B throughput harness, and scalar Flash Attention tiling study on **Intel Arc A770 16 GB** (Xe-HPG / Alchemist, Windows 10, driver `32.0.101.9034`, Vulkan `1.4.356`, ReBAR enabled):
-> - **Stock Leaderboard Baseline (`b13269` / `467be7e23`, `Qwen2.5-3B-Instruct-Q4_K_M`, `-fa 1`):** `pp512` **2376.15 ± 21.81** (`d=0`) → **807.40 ± 9.54 tok/s** (`d=4096`); `pp2048` **1783.33 ± 6.30** → **708.97 ± 3.64 tok/s**; `tg128` **96.62 ± 0.50** → **78.48 ± 0.36 tok/s** ([`SUBMISSION.md`](SUBMISSION.md), [`reports/intel-arc-a770-windows-llama.json`](reports/intel-arc-a770-windows-llama.json), [`reports/a770-leaderboard.patch`](reports/a770-leaderboard.patch)).
-> - **Root-Cause Attribution & `-fa 0` Control (`GGML_VK_PERF_LOGGER=1`, isolated from throughput runs):** Stock `llama.cpp` disables cooperative matrices on Windows Xe1 discrete GPUs (`matrix cores: none`), routing A770 through scalar `FLASH_ATTN_EXT`. At `d=4096`, `FLASH_ATTN_EXT` consumes **71.5%** (`471.25 / 658.75 ms`) of the `pp512` block (up from `10.6%` at `d=0`) and **30.0%** of decode time; simply disabling Flash Attention (`-fa 0`) lifts `d=4096` `pp2048` by **+95.5%** (`717.4 → 1402.4 tok/s`) and `tg128` by **+17.8%** (`78.67 → 92.69 tok/s`) ([`EXPERIMENTS.md`](EXPERIMENTS.md)).
-> - **Scalar Flash Attention Tiling Study (`b13633`, counterbalanced ABBA runs, when `-fa 1` is kept enabled):** Narrowing `block_cols` from `32` to `16` with shared-memory K/V staging (`128-8-32-8-0-0-0-8` → `128-8-16-8-0-0-1-8` for `HSK=HSV=128`, `FP16` KV, `n_rows=512`, `2048 <= KV <= 6144`) improves `d=4096` prefill under `-fa 1` by **+45.93%** (`pp512`) and **+51.84%** (`pp2048`: `696.93` → `1058.21 tok/s`), while decode (`tg128`: `81.16` → `81.45 tok/s`) is unchanged and disabling FA (`1404.43 tok/s`) remains faster on this 3B/4K setup. Passes **14/14** backend reference tests and **74** standalone `Khronos` validation-layer + CPU numeric parity runs (`max_abs_err <= 4.67e-4`) ([`LAB.md`](LAB.md), [`REPRODUCE.md`](REPRODUCE.md)).
-> - **Offline Integrity Check:** Run `python scripts/verify.py` (Python 3.11+ stdlib only) to verify all 115 file SHA-256 digests, recompute nanosecond sample statistics, and cross-check per-block GPU dispatch logs.
+[32-column candidate and data](stage32/README.md) · [Mail patch](stage32/llama-flash-attn-a770.patch) · [Reproduce the A/B test](stage32/REPRODUCE.md) · [Merged stock benchmark](https://github.com/AccursedGalaxy/vk-evolve/pull/64)
 
----
+On an Intel Arc A770 with Windows driver 32.0.101.9034, staging K/V in workgroup memory sped up masked scalar Flash Attention. With 4,096 cached tokens and 2,048 new tokens on Qwen2.5-3B Q4_K_M, the independent repeat measured **625.43 → 906.37 tokens/s (+44.9%)** with FA enabled. The candidate keeps the 32-column tile. Generation remained close to stock. Turning FA off still gave faster prefill on both tested models.
 
-**可投稿，尚未向上游发布。** [查看英文投稿内容](SUBMISSION.md) · [上游表单](https://github.com/AccursedGalaxy/vk-evolve/issues/new?template=benchmark-submission.yml) · [标准原始 JSON](benchmarks/official.json) · [排行榜补丁](reports/a770-leaderboard.patch)
+The [stock profile](reports/blocks.csv) was submitted with [vk-evolve #64](https://github.com/AccursedGalaxy/vk-evolve/pull/64). In a separate depth-4096 run, Flash Attention accounted for 471.25 of 658.75 ms in the 512-token prompt block. The [new profiles](stage32/blocks.csv) compare two builds on the same newer source revision. Keep the two datasets separate.
 
-**另有一组实用结果**　[交替开关复测](EXPERIMENTS.md)中，4K 上下文下关闭 Flash Attention，输入 2048 的速度提高 95.5%，生成速度提高 17.8%。合成样本的首选 token 一致率为 99.045%。
+## 三组实验的区别
 
-**实验算子**　[保留 Flash Attention 的分块实验](LAB.md)在同一台机器上将 4K 历史、2048 输入从 696.93 提至 1058.21 token/s。后端定向用例两组各 14/14 通过。仅供研究。
+| 版本 | 用途 | 可核对的结果 |
+| --- | --- | --- |
+| b13269，官方 Windows Vulkan | [排行榜基线](SUBMISSION.md) | 已合入 [vk-evolve #64](https://github.com/AccursedGalaxy/vk-evolve/commit/fa64bbaeb14b7694d8f533b18117284989b1b9c0)，只含原版成绩 |
+| b13633，早期试验 | [16 列与 K/V 暂存](LAB.md) | 4K 历史下 pp2048 提升 51.84%，同时修改两个参数，保留为实验记录 |
+| cc69a1f76，当前候选 | [保留 32 列，只在指定形状暂存 K/V](stage32/README.md) | 独立复测提升 44.9%，[逐块日志](stage32/profiles/)和[纳秒样本](stage32/bench.json)可离线复核 |
 
-## 手机投稿
+**最新候选**在 Windows A770 的部分带掩码预填充场景启用，未改着色器或生成调度。新版本 4K 历史下再输入 512 个 token，整个实测块的 GPU 时间由 688.37 ms 降至 502.61 ms，其中 Flash Attention 由 496.84 ms 降至 312.26 ms。只有一张 16 GB 显卡和一个驱动版本的实测。
 
-1. 打开[英文稿](SUBMISSION.md)，复制标题。打开[项目的投稿表单](https://github.com/AccursedGalaxy/vk-evolve/issues/new?template=benchmark-submission.yml)，系统选 Windows，驱动填 `Intel Arc 32.0.101.9034`。
-2. 复制英文稿第一个代码块到 JSON 栏。第二个代码块是可选的 GPU 日志。把 Notes 填入备注即可。
-3. 用表单提交一次即可。若选择代码贡献路线，[补丁](reports/a770-leaderboard.patch)已在 [vk-evolve 452c2375](https://github.com/AccursedGalaxy/vk-evolve/tree/452c2375315110e3be5a0e06f5fe71c7da1a561e) 上独立应用并通过 `leaderboard validate --check-readme`，包括原有四项及新增一项。无需同时发两次。
+**使用建议**见[交替开关复测](EXPERIMENTS.md)。在这台电脑上，关闭 FA 仍有更高的提示词处理速度。本文将 FA 开启时的调度收益与关闭 FA 的对照分开列出。性能日志也和标准吞吐测试分开采集。
+
+在仓库根目录运行 `python scripts/verify.py` 可离线核对 SHA-256 清单、逐次计时和阶段统计。使用 Python 3.11 或更新版本，无需模型和 GPU。下表仅列已提交的 b13269 官方版成绩。
 
 ## 排行榜标准成绩
 

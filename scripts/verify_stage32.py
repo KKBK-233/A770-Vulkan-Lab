@@ -1,0 +1,160 @@
+"""从公开的纳秒样本和 Vulkan 计时块复算 A770 标量 FA 补丁的主要数据。"""
+from collections import Counter, defaultdict
+import csv
+import json
+from pathlib import Path
+import re
+from statistics import mean, median, stdev
+
+from analyze import ROOT, SIG, parse
+
+DATA = ROOT / "stage32"
+
+
+def rows(name):
+    with (DATA / name).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def bench():
+    # 逐项复算每次 llama-bench 输出，排除把不同顺序、深度或 FA 设置混在一起的情况。
+    raw = json.loads((DATA / "bench.json").read_bytes())
+    samples = rows("throughput.csv") + rows("confirmation.csv")
+    index = {(r["run"], r["depth"], r["task"], r["repeat"]): r for r in samples}
+    assert len(index) == len(samples) == 320 and len(raw) == 30
+    totals = defaultdict(list)
+    for name, process in raw.items():
+        args = process["args"]
+        flags = dict(zip(args[0::2], args[1::2], strict=True))
+        assert "-v" not in args and flags["-b"] == "2048" and flags["-ub"] == "512"
+        mode = name.split("-")[-1]
+        build = "candidate" if mode == "stage" else "stock"
+        model = {"qwen2.5-3b-instruct-q4_k_m.gguf": "q25", "Qwen3-0.6B-Q8_0.gguf": "q3"}[flags["-m"]]
+        for r in process["results"]:
+            assert r["build_commit"] == "cc69a1f76-" + build
+            assert "A770" in r["gpu_info"] and r["backends"] == "Vulkan"
+            assert r["model_filename"] == flags["-m"] and r["type_k"] == r["type_v"] == "f16"
+            assert r["n_ubatch"] == 512 and r["n_batch"] == 2048
+            assert r["flash_attn"] == int(flags["-fa"]) == int(mode != "off")
+            assert str(r["n_depth"]) in flags["-d"].split(",")
+            p, g = r["n_prompt"], r["n_gen"]
+            assert (p > 0) != (g > 0)
+            task = f"pp{p}" if p else f"tg{g}"
+            assert str(p or g) in flags["-p" if p else "-n"].split(",")
+            ns = r["samples_ns"]
+            assert len(ns) == int(flags["-r"]) and all(n > 0 for n in ns)
+            rates = [(p+g) * 1e9 / n for n in ns]
+            assert abs(mean(rates) - r["avg_ts"]) < 1e-5 and abs(stdev(rates) - r["stddev_ts"]) < 1e-5
+            for j, (elapsed, speed) in enumerate(zip(ns, rates), 1):
+                s = index.pop((name, str(r["n_depth"]), task, str(j)))
+                assert (s["mode"], s["model"], s["fa"]) == (mode, model, flags["-fa"])
+                assert int(s["time_ns"]) == elapsed and abs(float(s["tokens_per_sec"]) - speed) < 1e-6
+            totals[name.startswith("extra-confirm"), model, r["n_depth"], task, mode].extend(rates)
+    assert not index
+    for independent, model, stock, staged in [(False, "q25", 603.93, 905.44), (True, "q25", 625.43, 906.37),
+                                             (False, "q3", 545.89, 1180.80)]:
+        groups = [totals[independent, model, 4096, "pp2048", m] for m in ("base", "stage")]
+        assert all(len(values) == (10 if independent else 6) for values in groups)
+        a, b = map(mean, groups)
+        assert (round(a, 2), round(b, 2)) == (stock, staged)
+        print(model, "BAAB" if independent else "ABBA", f"pp2048 d4096 {a:.2f} -> {b:.2f} ({100*(b/a-1):+.1f}%)")
+    assert round(mean(totals[False, "q25", 4096, "pp2048", "off"]), 2) == 1385.04
+
+
+def traces():
+    # 将每个计时块重新映射到预热、历史填充、实测提示词和 32 次逐字生成。
+    table = rows("blocks.csv")
+    assert len(table) == 312
+    runs = {}
+    for pos, mode in enumerate(("stock", "candidate", "candidate", "stock"), 1):
+        for depth in (0, 4096):
+            name = f"{pos}-{mode}-d{depth}"
+            records = [r for r in table if r["run"] == name]
+            blocks = parse(DATA / "profiles" / (name + ".log"), depth)
+            for i, (row, block) in enumerate(zip(records, blocks, strict=True), 1):
+                phase, n, kv, total, ops = block
+                assert (int(row["block"]), row["phase"], int(row["query_rows"]), int(row["kv_padded"])) == (i, phase, n, kv)
+                fa = sum(v[1] for k, v in ops.items() if k.startswith("FLASH_ATTN_EXT "))
+                assert (float(row["gpu_us"]), float(row["fa_us"]), float(row["q4k_11008_vec_us"])) == (total, fa, ops.get(SIG, (0, 0))[1])
+            for phase in ("pp512", "decode"):
+                selected = [r for r in records if r["phase"] == phase]
+                assert len(selected) == (1 if phase == "pp512" else 32)
+                for col in ("gpu_us", "fa_us", "q4k_11008_vec_us"):
+                    runs[pos, depth, phase, col] = sum(float(r[col]) for r in selected) / 1000
+    for phase, expected in [("pp512", (688.37, 502.61, 496.84, 312.26)), ("decode", (418.08, 418.84, 124.60, 124.79))]:
+        values = [mean(runs[i, 4096, phase, key] for i in order)
+                  for key in ("gpu_us", "fa_us") for order in ((1, 4), (2, 3))]
+        assert tuple(round(x, 2) for x in values) == expected
+        print(phase, "d4096 GPU ms (stock, candidate), FA ms (stock, candidate)", expected)
+
+
+def operators():
+    # 初筛与双轮复测分别计算，每一组内只换 Vulkan 库，正值代表耗时缩短。
+    grid = rows("guard-grid.csv")
+    assert len(grid) == 76
+    cases = defaultdict(dict)
+    for r in grid:
+        key = tuple(int(r[k]) for k in ("query_rows", "kv", "kv_heads", "mask"))
+        assert int(r["iterations"]) > 0 and float(r["us_per_op"]) > 0
+        cases[key][r["mode"]] = float(r["us_per_op"])
+    assert len(cases) == 38
+    target = [100*(1-v["stage"]/v["base"]) for (n, kv, _, mask), v in cases.items()
+              if n == 512 and 2048 <= kv <= 16384 and mask]
+    assert len(target) == 13 and min(target) > 0 and round(median(target), 2) == 34.65
+    for session in ("1", "2"):
+        by_shape = defaultdict(list)
+        for r in rows("operator-repeats.csv"):
+            if r["session"] == session:
+                key = tuple(int(r[k]) for k in ("kv_heads", "kv", "mask"))
+                assert int(r["runs"]) > 0 and float(r["us_per_op"]) > 0
+                by_shape[key].append((int(r["round"]), r["build"], float(r["us_per_op"])))
+        assert len(by_shape) == 9
+        for (heads, kv, mask), rec in by_shape.items():
+            assert [(pos, tag) for pos, tag, _ in rec] == [(1, "stock"), (2, "stage"), (3, "stage"), (4, "stock")]
+            a, b, c, d = (us for _, _, us in rec)
+            if (heads, kv, mask) in ((2, 4608, 1), (8, 4608, 1), (8, 2048, 1)):
+                print("operator", session, heads, kv, f"{100*(1-(b+c)/(a+d)):.2f}%")
+    libs = {(r["build"], r["file"]): r["sha256"] for r in rows("binaries.csv")}
+    assert libs["testbin", "ggml-vulkan.dll"] == libs["candidate", "ggml-vulkan.dll"] != libs["stock", "ggml-vulkan.dll"]
+    for lib in ("ggml.dll", "ggml-base.dll", "ggml-cpu.dll"):
+        assert len({libs[tag, lib] for tag in ("testbin", "candidate", "stock")}) == 1
+
+
+def correctness():
+    # 全套结果按后端参数对应。新增形状在原版清单中缺席，其余各项要求状态完全一致。
+    entries = rows("validation.csv")
+    assert len(entries) == 6435
+    assert Counter(r["stock"] for r in entries) == {"pass": 6420, "absent": 1, "unsupported": 14}
+    assert Counter(r["candidate"] for r in entries) == {"pass": 6421, "unsupported": 14}
+    for row in entries:
+        if row["stock"] == "absent":
+            assert row["candidate"] == "pass"
+            assert row["op_params"].startswith("hsk=128,hsv=128,nh=2,nr23=[8,1],kv=4608,nb=512,mask=1,")
+            assert "prec=f32,type_K=f16,type_V=f16,permute=[0,2,1,3]" in row["op_params"]
+        else:
+            assert row["stock"] == row["candidate"]
+    print("FLASH_ATTN_EXT results: 6420 stock, 6421 candidate, same 14 unsupported")
+
+
+def distributions():
+    # 检查归档中的摘要及计数，几个 GB 的原始 .kld 不随仓库分发。
+    records = rows("distributions.csv")
+    assert len(records) == 3 and sum(int(r["predictions"]) for r in records) == 18679
+    for r in records:
+        assert r["matched"] == "True" and re.fullmatch("[0-9a-f]{64}", r["sha256"])
+        assert int(r["bytes_each"]) > 0
+
+
+def verify():
+    if not __debug__:
+        raise RuntimeError("请使用标准 Python 解释器运行校验，去掉 -O 选项")
+    bench()
+    traces()
+    operators()
+    distributions()
+    correctness()
+    print("A770 stage32 measurements OK")
+
+
+if __name__ == "__main__":
+    verify()

@@ -1,5 +1,6 @@
 """离线核验仓库中可复制的投稿及复现实验数据，遇到不一致即中止。"""
 from analyze import ROOT,read,parse,check,summarize
+from verify_stage32 import verify as verify_stage32
 from pathlib import Path
 import csv,hashlib,json,re,math
 def verify_files():
@@ -81,8 +82,11 @@ def verify_links():
                 assert (ROOT/target.split('#')[0]).exists(),target
     print('Local links OK')
 if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError("请使用普通模式运行 Python 校验，去掉 -O 选项")
     verify_files()
     verify_submission()
     verify_measurements()
     verify_lab()
+    verify_stage32()
     verify_links()
