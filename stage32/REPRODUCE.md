@@ -37,7 +37,7 @@ Our build labels were set with `-DLLAMA_BUILD_NUMBER=13671` and `-DLLAMA_BUILD_C
 
 For the [same-executable run](same-exe.json), use block size 2048 and microbatch size 512. Start with identical complete binary directories. Our shared launcher was built with the test-grid sources described below, using the label `cc69a1f76-testbin`. The two release Vulkan DLLs were built separately on the pinned source. Replace **only** `ggml-vulkan.dll` in each of the two copies with the appropriate release DLL. Compare file hashes before measuring. Both copies print the same build label because it comes from the shared launcher.
 
-Run the following command from the copied binary directories in stock, candidate, candidate, stock order, one process at a time. Use the absolute model path for Qwen2.5 3B Q4_K_M. Finally run it once with the stock DLL and `-fa 0`. Use no profiling, validation or diagnostic overrides.
+Run the following command from the copied binary directories in stock, candidate, candidate, stock order, one process at a time. Use the absolute model path for Qwen2.5 3B Q4_K_M. Finally run it once with the stock DLL and `-fa 0`. For the [reverse-order repeat](same-exe-baab.json), run stock with FA off first, then enable FA and run candidate, stock, stock, candidate. Use no profiling, validation or diagnostic overrides.
 
 ```powershell
 .\llama-bench.exe -m $model -fa 1 -p 2048 -n 0 -d 4096 -b 2048 -ub 512 -r 5 --delay 1 -o json
@@ -107,6 +107,15 @@ Run the 38-shape operator grid without validation or logging. The [paired grid](
 ```powershell
 $shape = 'hsk=128,hsv=128,nh=(2,nr23=\[8,1\]|8,nr23=\[2,1\]),kv=[0-9]+,nb=[0-9]+,mask=[01],sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=\[0,2,1,3\]'
 .\test-backend-ops.exe perf -b Vulkan0 -o FLASH_ATTN_EXT -p $shape
+```
+
+For [the full repeated grid](balanced-grid.csv), run that same command eight times in ABBA then BAAB order, one fresh process at a time. Each row records the mean microseconds per operation and internal iteration count for one shape in one process. For each shape, average the four process means per library with equal weights. Latency saved is 100 × (1 − candidate mean / stock mean).
+
+To [exercise the 25 controls on their own](control-only.csv), repeat ABBA then BAAB with the narrower filter below. All staging-eligible shapes are absent from these processes.
+
+```powershell
+$controls = 'hsk=128,hsv=128,nh=(2,nr23=\[8,1\]|8,nr23=\[2,1\]),kv=([0-9]+,nb=512,mask=0|(512|1024|1536|1792),nb=512,mask=1|4608,nb=(64|128|256|384|1024),mask=1),sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=\[0,2,1,3\]'
+.\test-backend-ops.exe perf -b Vulkan0 -o FLASH_ATTN_EXT -p $controls
 ```
 
 For [the two shorter repeats](operator-repeats.csv), use the following nine-shape filter in ABBA order twice.
