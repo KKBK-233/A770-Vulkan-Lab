@@ -2,7 +2,7 @@
 
 [32-column candidate and data](stage32/README.md) · [Mail patch](stage32/llama-flash-attn-a770.patch) · [Reproduce the A/B test](stage32/REPRODUCE.md) · [Merged stock benchmark](https://github.com/AccursedGalaxy/vk-evolve/pull/64)
 
-On an Intel Arc A770 with Windows driver 32.0.101.9034, staging K/V in workgroup memory sped up masked scalar Flash Attention. With 4,096 cached tokens and 2,048 new tokens on Qwen2.5-3B Q4_K_M, the independent repeat measured **625.43 → 906.37 tokens/s (+44.9%)** with FA enabled. The candidate keeps the 32-column tile. Generation remained close to stock. Turning FA off still gave faster prefill on both tested models.
+On an Intel Arc A770 with Windows driver 32.0.101.9034, staging K/V in workgroup memory sped up masked scalar Flash Attention. With 4,096 cached tokens and 2,048 new tokens on Qwen2.5-3B Q4_K_M, the [same-executable test](stage32/same-exe.json) measured **694.86 → 929.24 tokens/s (+33.7%)** with FA enabled. Only the Vulkan library changed. The candidate keeps the 32-column tile. Generation remained close to stock. Turning FA off still gave faster prefill on both tested models.
 
 The [stock profile](reports/blocks.csv) was submitted with [vk-evolve #64](https://github.com/AccursedGalaxy/vk-evolve/pull/64). In a separate depth-4096 run, Flash Attention accounted for 471.25 of 658.75 ms in the 512-token prompt block. The [new profiles](stage32/blocks.csv) compare two builds on the same newer source revision. Keep the two datasets separate.
 
@@ -12,7 +12,7 @@ The [stock profile](reports/blocks.csv) was submitted with [vk-evolve #64](https
 | --- | --- | --- |
 | b13269，官方 Windows Vulkan | [排行榜基线](SUBMISSION.md) | 已合入 [vk-evolve #64](https://github.com/AccursedGalaxy/vk-evolve/commit/fa64bbaeb14b7694d8f533b18117284989b1b9c0)，只含原版成绩 |
 | b13633，早期试验 | [16 列与 K/V 暂存](LAB.md) | 4K 历史下 pp2048 提升 51.84%，同时修改两个参数，保留为实验记录 |
-| cc69a1f76，当前候选 | [保留 32 列，只在指定形状暂存 K/V](stage32/README.md) | 独立复测提升 44.9%，[逐块日志](stage32/profiles/)和[纳秒样本](stage32/bench.json)可离线复核 |
+| cc69a1f76，当前候选 | [保留 32 列，只在指定形状暂存 K/V](stage32/README.md) | [只替换 Vulkan 库](stage32/same-exe.json)提升 33.7%，[逐块日志](stage32/profiles/)和[纳秒样本](stage32/bench.json)可离线复核 |
 
 **最新候选**在 Windows A770 的部分带掩码预填充场景启用，未改着色器或生成调度。新版本 4K 历史下再输入 512 个 token，整个实测块的 GPU 时间由 688.37 ms 降至 502.61 ms，其中 Flash Attention 由 496.84 ms 降至 312.26 ms。只有一张 16 GB 显卡和一个驱动版本的实测。
 

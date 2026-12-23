@@ -33,7 +33,19 @@ cmake --build build --target llama-bench llama-perplexity test-backend-ops -j 5
 
 Our build labels were set with `-DLLAMA_BUILD_NUMBER=13671` and `-DLLAMA_BUILD_COMMIT=cc69a1f76-stock` or `-DLLAMA_BUILD_COMMIT=cc69a1f76-candidate`. The local binary fingerprints in [binaries.csv](binaries.csv) allow comparisons across these original runs. A new build can have different hashes.
 
-## Measure throughput
+## Isolate the Vulkan DLL
+
+For the [same-executable run](same-exe.json), use block size 2048 and microbatch size 512. Start with identical complete binary directories. Our shared launcher was built with the test-grid sources described below, using the label `cc69a1f76-testbin`. The two release Vulkan DLLs were built separately on the pinned source. Replace **only** `ggml-vulkan.dll` in each of the two copies with the appropriate release DLL. Compare file hashes before measuring. Both copies print the same build label because it comes from the shared launcher.
+
+Run the following command from the copied binary directories in stock, candidate, candidate, stock order, one process at a time. Use the absolute model path for Qwen2.5 3B Q4_K_M. Finally run it once with the stock DLL and `-fa 0`. Use no profiling, validation or diagnostic overrides.
+
+```powershell
+.\llama-bench.exe -m $model -fa 1 -p 2048 -n 0 -d 4096 -b 2048 -ub 512 -r 5 --delay 1 -o json
+```
+
+The archive lists the SHA-256 digest of every DLL and executable in both measured directories. The `vulkan` field in each process record identifies the DLL. The `result` field holds the original JSON row with the model path reduced to its filename.
+
+## Measure throughput in separate release builds
 
 Use the same model file for both checkouts. Start with a clean shell without `GGML_*`, `LLAMA_*`, Vulkan layer or diagnostic overrides. Use native Windows Vulkan. Check the device name and backend log. A was stock, B was the candidate. Set `$model` to the absolute file path. Each line is a separate command to be run in the matching build's source directory.
 

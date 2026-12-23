@@ -61,6 +61,38 @@ def bench():
     assert round(mean(totals[False, "q25", 4096, "pp2048", "off"]), 2) == 1385.04
 
 
+def same_exe():
+    # 这组固定了同一启动程序及全部依赖，仅允许 Vulkan 库摘要发生变化。
+    pair = json.loads((DATA / "same-exe.json").read_bytes())
+    stock, candidate = pair["files"]["stock"], pair["files"]["candidate"]
+    assert len(stock) == 11 and stock.keys() == candidate.keys()
+    assert {k for k in stock if stock[k] != candidate[k]} == {"ggml-vulkan.dll"}
+    hashes = {(r["build"], r["file"]): r["sha256"] for r in rows("binaries.csv")}
+    for tag, files in pair["files"].items():
+        for name, digest in files.items():
+            build = tag if name == "ggml-vulkan.dll" else "testbin"
+            assert hashes[build, name] == digest
+
+    samples = defaultdict(list)
+    order = [("stock", 1), ("candidate", 1), ("candidate", 1), ("stock", 1), ("stock", 0)]
+    for i, (run, (tag, fa)) in enumerate(zip(pair["runs"], order, strict=True), 1):
+        result = run["result"]
+        assert run["order"] == i and run["vulkan"] == tag and result["flash_attn"] == fa
+        assert result["build_commit"] == "cc69a1f76-testbin" and result["backends"] == "Vulkan"
+        assert "A770" in result["gpu_info"] and result["model_filename"] == "qwen2.5-3b-instruct-q4_k_m.gguf"
+        assert result["type_k"] == result["type_v"] == "f16"
+        assert (result["n_prompt"], result["n_depth"], result["n_gen"]) == (2048, 4096, 0)
+        assert (result["n_batch"], result["n_ubatch"], result["n_threads"]) == (2048, 512, 6)
+        ns = result["samples_ns"]
+        assert len(ns) == 5 and min(ns) > 0
+        speeds = [2048e9/n for n in ns]
+        assert abs(mean(speeds) - result["avg_ts"]) < 1e-5 and abs(stdev(speeds) - result["stddev_ts"]) < 1e-5
+        samples[tag, fa].extend(speeds)
+    a, b, off = [mean(samples[k]) for k in (("stock", 1), ("candidate", 1), ("stock", 0))]
+    assert tuple(round(x, 2) for x in (a, b, off)) == (694.86, 929.24, 1407.82)
+    print(f"Same executable, pp2048 d4096 {a:.2f} -> {b:.2f} ({100*(b/a-1):+.1f}%), FA off {off:.2f}")
+
+
 def traces():
     # 将每个计时块重新映射到预热、历史填充、实测提示词和 32 次逐字生成。
     table = rows("blocks.csv")
@@ -149,6 +181,7 @@ def verify():
     if not __debug__:
         raise RuntimeError("请使用标准 Python 解释器运行校验，去掉 -O 选项")
     bench()
+    same_exe()
     traces()
     operators()
     distributions()

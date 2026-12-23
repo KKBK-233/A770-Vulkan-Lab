@@ -1,6 +1,6 @@
 # Masked scalar Flash Attention on an Arc A770
 
-On a Windows A770 with Flash Attention enabled, Qwen2.5-3B prompt throughput rose from **625.43 to 906.37 tokens/s** in an independent repeat with 4,096 cached tokens and 2,048 new tokens. The [candidate patch](llama-flash-attn-a770.patch) stages K/V in workgroup memory and keeps the original 32-column tile. Generation stayed close to stock. With these two models and cache settings, turning Flash Attention off still gave faster prefill.
+With Flash Attention enabled, Qwen2.5-3B prompt throughput on a Windows Arc A770 rose from **694.86 to 929.24 tokens/s (+33.7%)** with 4,096 cached tokens and 2,048 new tokens. [This comparison](same-exe.json) keeps the executable and all other libraries identical. Only the Vulkan DLL changes. The [candidate patch](llama-flash-attn-a770.patch) stages K/V in workgroup memory and keeps the original 32-column tile. Generation stayed close to stock. With these two models and cache settings, turning Flash Attention off still gave faster prefill.
 
 This is a follow-up to [vk-evolve #64](https://github.com/AccursedGalaxy/vk-evolve/pull/64). The leaderboard uses stock b13269. The [earlier 16-column experiment](../LAB.md) uses b13633. Every stock vs. candidate comparison below uses [llama.cpp cc69a1f76](https://github.com/ggml-org/llama.cpp/commit/cc69a1f76b9990880a6cd7e06e0390260d1f74ab). These newer results are separate from the official leaderboard.
 
@@ -14,6 +14,18 @@ The dispatch requires the Intel Windows proprietary driver, device 0x56A0, scala
 
 ## Throughput with 4,096 cached tokens
 
+### Changing only the Vulkan DLL
+
+The strictest comparison uses the exact same `llama-bench.exe`, benchmark implementation and supporting libraries for both builds. [All 25 timing samples and binary hashes](same-exe.json) are recorded together. Each of the first four processes ran five samples of pp2048 with depth 4096 and FA enabled. The last process used the stock library with FA disabled. The clock was unlocked. These figures are specific to Qwen2.5 3B Q4_K_M.
+
+| Process | 1 · stock | 2 · candidate | 3 · candidate | 4 · stock | 5 · stock, FA off |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mean tokens/s | 692.66 | 929.20 | 929.29 | 697.07 | 1407.82 |
+
+The mean over ten FA-on samples per library was **694.86 → 929.24 tokens/s**. Pairing the first two processes gives +34.1% and pairing the last two FA-on processes in reverse order gives +33.3%. The FA-off comparison contains five samples from a single process.
+
+### Separate release builds
+
 All entries are tokens/s. A is stock with FA enabled and B is the patched build with FA enabled. Each ABBA row averages six timed samples per build across two processes. The FA-off column is a separate stock process with three samples. The independent BAAB repeat isolates one task with five samples per process.
 
 | Model | Task | Order | A | B | B vs. A | FA off |
@@ -26,9 +38,9 @@ All entries are tokens/s. A is stock with FA enabled and B is the patched build 
 | Qwen3 0.6B Q8_0 | pp2048 | ABBA | 545.89 | 1180.80 | +116.3% | 2461.31 |
 | Qwen3 0.6B Q8_0 | tg128 | ABBA | 170.79 | 170.49 | −0.2% | 141.15 |
 
-The initial Qwen2.5 pp2048 stock process means were 584.34 and 623.52. The BAAB run checks sensitivity to that spread. The two schedules are reported separately. With no cached tokens, pp2048 improved by 4.8% on Qwen2.5 and 4.2% on Qwen3.
+The initial Qwen2.5 pp2048 stock process means were 584.34 and 623.52. The BAAB run checks sensitivity to that spread. The stock rate was higher in the same-executable run. These experiments were conducted at different times. Their spread cannot be attributed to build labels or any single variable across schedules. With no cached tokens, pp2048 improved by 4.8% on Qwen2.5 and 4.2% on Qwen3.
 
-[All 30 process outputs](bench.json) preserve the original results and command arguments with model paths shortened to filenames. [Throughput samples](throughput.csv) and [independent repeats](confirmation.csv) retain all 320 durations, including transition tests and pp8192. Each rate is the number of input or generated tokens divided by the corresponding sample duration. The profiler was off throughout these measurements.
+[The 30 separate-build process outputs](bench.json) preserve the original results and command arguments with model paths shortened to filenames. [Throughput samples](throughput.csv) and [independent repeats](confirmation.csv) retain all 320 durations, including transition tests and pp8192. Each rate is the number of input or generated tokens divided by the corresponding sample duration. The profiler was off throughout these measurements.
 
 ## Where the time went
 
