@@ -2,7 +2,7 @@
 
 With Flash Attention enabled, Qwen2.5-3B prompt throughput on a Windows Arc A770 rose from **694.86 to 929.24 tokens/s (+33.7%)** with 4,096 cached tokens and 2,048 new tokens. [This comparison](same-exe.json) keeps the executable and all other libraries identical. Only the Vulkan DLL changes. A [reverse-order repeat](same-exe-baab.json) gave +35.5%. The [candidate patch](llama-flash-attn-a770.patch) stages K/V in workgroup memory and keeps the original 32-column tile. Generation stayed close to stock. With these two models and cache settings, turning Flash Attention off still gave faster prefill.
 
-This is a follow-up to [vk-evolve #64](https://github.com/AccursedGalaxy/vk-evolve/pull/64). The leaderboard uses stock b13269. The [earlier 16-column experiment](../LAB.md) uses b13633. Every stock vs. candidate comparison below uses [llama.cpp cc69a1f76](https://github.com/ggml-org/llama.cpp/commit/cc69a1f76b9990880a6cd7e06e0390260d1f74ab). These newer results are separate from the official leaderboard.
+The report and patch were submitted in [vk-evolve #65](https://github.com/AccursedGalaxy/vk-evolve/pull/65) as a follow-up to [vk-evolve #64](https://github.com/AccursedGalaxy/vk-evolve/pull/64). The leaderboard uses stock b13269. The [earlier 16-column experiment](../LAB.md) uses b13633. Every stock vs. candidate comparison below uses [llama.cpp cc69a1f76](https://github.com/ggml-org/llama.cpp/commit/cc69a1f76b9990880a6cd7e06e0390260d1f74ab). These newer results are separate from the official leaderboard.
 
 ## Platform and scope
 
